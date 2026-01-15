@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+
+:root {
+  /* Material Design 3 Color Tokens */
+  --md-sys-color-background: #000000;
+  --md-sys-color-on-background: #ffffff;
+  --md-sys-color-surface: #1c1b1f;
+  /* Surface Container */
+  --md-sys-color-surface-variant: #49454f;
+  --md-sys-color-on-surface: #e6e1e5;
+  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-primary: #ff6d00;
+  /* Orange */
+  --md-sys-color-on-primary: #000000;
+  --md-sys-color-primary-container: #ffdbcf;
+  --md-sys-color-on-primary-container: #391e00;
+  --md-sys-color-outline: #938f99;
+
+  /* Legacy variable mappings for compatibility during transition */
+  --glass-bg: var(--md-sys-color-surface);
+  --glass-border: var(--md-sys-color-outline);
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --neon-accent: var(--md-sys-color-primary);
+  --neon-secondary: #ff9e40;
+  /* Lighter Orange */
+  --text-primary: var(--md-sys-color-on-background);
+  --text-secondary: var(--md-sys-color-on-surface-variant);
+  --bento-gap: 24px;
+  --radius-lg: 28px;
+  /* M3 Extra Large */
+  --radius-md: 12px;
+  /* M3 Medium */
+  --radius-sm: 4px;
+  /* M3 Extra Small */
+  --font-sans: 'Roboto', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: var(--md-sys-color-on-background);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+/* Material Surface/Card Utilities - replacing Glassmorphism */
+.glass-panel {
+  background: #1c1b1f;
+  border: 1px solid #333;
+  /* Subtle separation */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-lg);
+  color: #e6e1e5;
+}
+
+.glass-button {
+  background: var(--md-sys-color-primary);
+  border: none;
+  color: var(--md-sys-color-on-primary);
+  padding: 10px 24px;
+  border-radius: 100px;
+  /* Fully rounded for buttons */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.glass-button:hover {
+  background: #ff852b;
+  /* Slightly lighter orange */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  /* Elevation 1 */
+  transform: translateY(-1px);
+}
+
+.glass-input {
+  background: var(--md-sys-color-surface-variant);
+  border: 1px solid transparent;
+  color: var(--md-sys-color-on-surface);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+
+.glass-input:focus {
+  border-bottom-color: var(--md-sys-color-primary);
+  background: #555;
+}
+
+/* Bento Grid */
+.bento-grid {
+  @apply grid grid-cols-4 md:grid-cols-8 xl:grid-cols-12 gap-6 p-4 md:p-8 max-w-[1920px] mx-auto;
+}
+
+/* Knob Specifics */
+.knob-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #2b2b2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  /* Material Elevation 2 */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+}
+
+.knob-indicator {
+  position: absolute;
+  width: 6px;
+  height: 35%;
+  /* Shorter line inside */
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  background: #ff6d00;
+  border-radius: 4px;
+  z-index: 10;
+  will-change: transform;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+.neon-text {
+  /* Replaced with simple bold color for Material */
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@tailwind utilities;

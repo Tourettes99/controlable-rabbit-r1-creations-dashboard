@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Production
+build/
+dist/
+
+# Development & Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+netlify-debug.log
+
+# Editor directories and files
+.idea
+.vscode/
+*.suo
+*.ntvs
+*.njsproj
+*.sln
+*.sw?
+
+# Vibe Coding Dashboard Specifics
+# Ignore generated apps but keep the folder structure if needed (use .gitkeep if empty)
+generated-apps/*
+!generated-apps/.gitkeep
+generated-apps/.netlify-site-id
+
+# Knowledge Base (User uploaded docs)
+server/knowledge_base/*
+!server/knowledge_base/.gitkeep
+
+# Netlify
+.netlify/
+server/.netlify/
