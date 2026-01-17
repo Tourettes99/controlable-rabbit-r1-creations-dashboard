@@ -21,7 +21,7 @@ The Vibe Coding Dashboard is a comprehensive web-based tool designed to generate
 ### 2. Backend (`/server`)
 -   **Framework**: Node.js + Express
 -   **Language**: JavaScript
--   **AI Integration**: Google Generative AI (Gemini 1.5 Flash)
+-   **AI Integration**: Google Generative AI (Gemini 3 Flash)
 -   **Deployment Integration**: Netlify CLI (via `child_process.exec`)
 -   **Key Endpoints**:
     -   `POST /api/generate`: Accepts prompt and parameters, calls Gemini API, and generates app files.
@@ -52,7 +52,7 @@ CONTROLLABLE DASHBOARD/
 1.  **User Input**: User sets controls (Complexity, Chaos, Creativity) and enters a prompt in the React frontend.
 2.  **Generation Request**: Frontend sends a JSON payload to `http://localhost:3001/api/generate`.
 3.  **AI Processing**:
-    -   Server constructs a system prompt for Gemini 1.5 Flash.
+    -   Server constructs a system prompt for Gemini 3 Flash.
     -   Gemini returns JSON-formatted code for the app.
     -   Server writes files to a unique folder in `server/generated-apps/{timestamp}`.
 4.  **Deployment (Optional)**:

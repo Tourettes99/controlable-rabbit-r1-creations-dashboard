@@ -2,7 +2,7 @@
 
 > **Status**: v2.0 (Netlify Integration Enabled)
 
-A "DJ Mixer" style interface for generating and deploying web apps for the Rabbit R1 device using Google Gemini 1.5 Flash.
+A "DJ Mixer" style interface for generating and deploying web apps for the Rabbit R1 device using Google Gemini 3 Flash.
 
 ## Features
 - **🎛️ Vibe Mixing**: Control Complexity, Chaos, and Creativity with physical-style knobs.
